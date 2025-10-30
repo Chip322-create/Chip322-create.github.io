@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeNexus - Tu Portal de Anime</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon"> <style>
+        /* Importa fuentes de Google Fonts para un estilo moderno y legible */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Oswald:wght@500;700&family=Bebas+Neue&display=swap');
+        /* Oswald o Bebas Neue para títulos (impactantes), Roboto para el cuerpo (legible) */
+
+        /* Variables CSS para una paleta de colores vibrante y oscura, típica de anime */
+        :root {
+            --primary-red: #ff3366; /* Rojo vibrante */
+            --secondary-blue: #00b0ff; /* Azul eléctrico */
+            --dark-bg: #1a1a1a; /* Fondo oscuro principal */
+            --mid-dark-bg: #2a2a2a; /* Fondo para tarjetas y secciones */
+            --light-text: #f0f0f0; /* Texto claro */
+            --mid-text: #cccccc; /* Texto secundario */
+            --accent-glow: rgba(255, 51, 102, 0.5); /* Resplandor para efectos */
+        }
+
+        /* Estilos Generales */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            color: var(--light-text);
+            background-color: var(--dark-bg);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif; /* Fuente audaz para un look de título */
+            color: var(--light-text);
+            margin-bottom: 25px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            font-size: 5em;
+            line-height: 1.1;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.6);
+            color: var(--primary-red); /* Rojo principal para el título grande */
+        }
+
+        h2 {
+            font-size: 3.5em;
+            margin-bottom: 60px;
+            color: var(--secondary-blue);
+            position: relative;
+            padding-bottom: 15px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-red);
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--primary-red);
+        }
+
+        h3 {
+            font-size: 2.8em;
+            color: var(--light-text);
+            text-align: left;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            font-size: 1.8em;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.05em;
+            color: var(--mid-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary-blue);
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-red);
+            text-shadow: 0 0 5px rgba(255, 51, 102, 0.7);
+        }
+
+        /* Botones de acción */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--light-text);
+            padding: 15px 35px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1em;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 20px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background-color: var(--mid-dark-bg);
+            border: 2px solid var(--secondary-blue);
+            color: var(--secondary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-blue);
+            color: var(--light-text);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 20px rgba(0, 176, 255, 0.5);
+        }
+
+        /* Secciones */
+        .section-padded {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section-padded:last-of-type {
+            border-bottom: none;
+        }
+
+        .bg-gradient {
+            background: linear-gradient(135deg, var(--mid-dark-bg), var(--dark-bg));
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark-bg);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3em;
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        header .logo a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        header .logo a span {
+            color: var(--primary-red);
+        }
+        header .logo a:hover {
+            color: var(--secondary-blue);
+        }
+
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        header nav ul li {
+            margin-left: 45px;
+        }
+
+        header nav ul li a {
+            color: var(--light-text);
+            font-weight: 400;
+            font-size: 1.1em;
+            transition: color 0.3s ease, transform 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        header nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-red);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        header nav ul li a:hover::after {
+            width: 100%;
+        }
+        header nav ul li a:hover {
+            color: var(--primary-red);
+            transform: translateY(-3px);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        /* Hero Section (Portada) */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1920x900/1a1a1a/ff3366?text=Anime+Background') no-repeat center center/cover;
+            color: var(--light-text);
+            text-align: center;
+            padding: 180px 0;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden; /* Para contener la animación */
+        }
+
+        .hero-section::before { /* Efecto de partículas/líneas de velocidad */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(0deg, transparent 50%, rgba(255,255,255,0.05) 50.1%),
+                linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.05) 50.1%);
+            background-size: 30px 30px;
+            animation: moveGrid 20s linear infinite;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        @keyframes moveGrid {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 1.2s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-section p {
+            font-size: 1.8em;
+            max-width: 900px;
+            margin: 25px auto 60px auto;
+            color: #e0e0e0;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+        .hero-section .btn {
+            margin: 0 15px;
+        }
+
+        /* Secciones de Contenido (Flexbox) */
+        .content-flex {
+            display: flex;
+            gap: 50px;
+            margin-top: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .content-flex .text-block, .content-flex .image-block {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .content-flex img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid var(--secondary-blue);
+        }
+        .content-flex img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7), 0 0 20px rgba(0, 176, 255, 0.7);
+        }
+
+        /* Grid de Tarjetas de Anime */
+        .anime-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .anime-card {
+            background-color: var(--mid-dark-bg);
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .anime-card::before { /* Borde de color que se ilumina al pasar el mouse */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            pointer-events: none;
+        }
+
+        .anime-card:hover::before {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+
+        .anime-card img {
+            width: 100%;
+            height: 350px; /* Altura fija para las portadas */
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .anime-card-content {
+            padding: 25px;
+        }
+
+        .anime-card-content h4 {
+            margin-top: 0;
+            font-size: 1.8em;
+            color: var(--light-text);
+            text-shadow: none;
+        }
+
+        .anime-card-content p {
+            font-size: 0.95em;
+            color: var(--mid-text);
+            margin-bottom: 15px;
+        }
+
+        .anime-card-meta {
+            font-size: 0.85em;
+            color: var(--mid-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .anime-card-meta span {
+            display: block;
+            padding: 5px 8px;
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 4px;
+        }
+        .anime-card-meta .genre {
+            background-color: var(--primary-red);
+            color: var(--light-text);
+            font-weight: bold;
+            font-size: 0.8em;
+            padding: 4px 7px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://via.placeholder.com/1920x500/1a1a1a/00b0ff?text=Anime+Cityscape') no-repeat center center/cover;
+            color: var(--light-text);
+            padding: 80px 0;
+            border-top: 5px solid var(--primary-red);
+            border-bottom: 5px solid var(--primary-red);
+        }
+
+        .cta-section h2 {
+            font-size: 4em;
+            color: var(--light-text);
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.7);
+        }
+        .cta-section h2::after {
+            background-color: var(--secondary-blue);
+            box-shadow: 0 0 15px rgba(0, 176, 255, 0.7);
+        }
+        .cta-section p {
+            font-size: 1.5em;
+            max-width: 900px;
+            margin: 0 auto 50px auto;
+            color: var(--mid-text);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--mid-text);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+        }
+
+        .footer-links a {
+            color: var(--mid-text);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-media-icons {
+            margin-top: 15px;
+        }
+
+        .social-media-icons a {
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .social-media-icons img {
+            width: 38px;
+            height: 38px;
+            filter: invert(1); /* Hace los íconos blancos */
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .social-media-icons img:hover {
+            transform: scale(1.2);
+            filter: hue-rotate(300deg) saturate(2) brightness(1.5); /* Tono rojo/rosa vibrante */
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 4em;
+            }
+            h2 {
+                font-size: 3em;
+            }
+            h3 {
+                font-size: 2.2em;
+            }
+            .hero-section {
+                padding: 120px 0;
+                min-height: 550px;
+            }
+            .hero-section h1 {
+                font-size: 3.5em;
+            }
+            .hero-section p {
+                font-size: 1.4em;
+            }
+            .content-flex {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+            .content-flex .text-block, .content-flex .image-block {
+                width: 100%;
+                min-width: unset;
+            }
+            .anime-card-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 30px;
+            }
+            .anime-card img {
+                height: 300px;
+            }
+            .cta-section h2 {
+                font-size: 3.5em;
+            }
+            .cta-section p {
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            header .logo {
+                margin-bottom: 15px;
+            }
+            header nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            header nav ul li {
+                margin: 0 10px 10px 10px;
+            }
+
+            .hero-section {
+                padding: 100px 0;
+                min-height: 450px;
+            }
+            .hero-section h1 {
+                font-size: 2.8em;
+            }
+            .hero-section p {
+                font-size: 1.1em;
+            }
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+
+            .section-padded {
+                padding: 70px 0;
+            }
+
+            h2 {
+                font-size: 2.5em;
+            }
+            h3 {
+                font-size: 2em;
+            }
+            .anime-card img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2em;
+                letter-spacing: 1px;
+            }
+            h2 {
+                font-size: 2em;
+                letter-spacing: 1px;
+            }
+            h3 {
+                font-size: 1.8em;
+            }
+            .hero-section h1 {
+                font-size: 2.2em;
+            }
+            .hero-section p {
+                font-size: 0.95em;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            .anime-card-grid {
+                grid-template-columns: 1fr;
+            }
+            .anime-card img {
+                height: 200px;
+            }
+        }
+    </style>
+    <link rel="icon" href="CHIPI.png.ico">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">ANIME<span>NEXUS</span></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#ultimos-episodios">Episodios</a></li>
+                    <li><a href="#animes-populares">Populares</a></li>
+                    <li><a href="#generos">Géneros</a></li>
+                    <li><a href="#comunidad">Comunidad</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero-section">
+            <div class="container">
+                <h1>Tu Universo ANIME te espera</h1>
+                <p>Descubre los últimos episodios, animes populares y sumérgete en historias fascinantes.</p>
+                <a href="#ultimos-episodios" class="btn">Ver Últimos Episodios</a>
+                <a href="#animes-populares" class="btn btn-secondary">Explorar Populares</a>
+            </div>
+        </section>
+
+        <section id="ultimos-episodios" class="section-padded">
+            <div class="container">
+                <h2>Últimos Episodios Añadidos</h2>
+                <div class="anime-card-grid">
+                    <div class="anime-card">
+                        <img src="IMAGENES/REZERO.png.jpeg" alt="Portada Anime 1">
+                        <div class="anime-card-content">
+                            <h4>RE-ZERO</h4>
+                            <p>Episodio 12 - La Batalla Final</p>
+                            <div class="anime-card-meta">
+                                <span>12 Minutos</span>
+                                <span class="genre">Acción/Fantasía</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="anime-card">
+                        <img src="IMAGENES/dandandan.png.jpeg" alt="Portada Anime 2">
+                        <div class="anime-card-content">
+                            <h4>Dandadan</h4>
+                            <p>Episodio 08 - Un Encuentro Inesperado</p>
+                            <div class="anime-card-meta">
+                                <span>24 Minutos</span>
+                                <span class="genre">Romance/Ciencia Ficción</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="anime-card">
+                        <img src="IMAGENES/blue lock.png.jpeg" alt="Portada Anime 3">
+                        <div class="anime-card-content">
+                            <h4>Blue Lock</h4>
+                            <p>Episodio 05 - El Misterio de la Mansión</p>
+                            <div class="anime-card-meta">
+                                <span>23 Minutos</span>
+                                <span class="genre">Misterio/Thriller</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="anime-card">
+                        <img src="IMAGENES/jujusu.png.jpeg" alt="Portada Anime 4">
+                        <div class="anime-card-content">
+                            <h4>Jujutsu kaisen</h4>
+                            <p>Episodio 10 - Festival de Primavera</p>
+                            <div class="anime-card-meta">
+                                <span>24 Minutos</span>
+                                <span class="genre">Comedia/Magia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="animes-populares" class="section-padded bg-gradient">
+            <div class="container">
+                <h2>Animes Más Populares</h2>
+                <div class="content-flex">
+                    <div class="image-block">
+                        <img src="IMAGENES/boku-no-hero-academia.jpg" alt="Arte de Anime Popular">
+                    </div>
+                    <div class="text-block">
+                        <h3>Descubre las series que todos están viendo</h3>
+                        <p>Desde los shonen más épicos hasta los slice of life más conmovedores, nuestra sección de animes populares te mantiene al día con las tendencias. Encuentra las historias que definen la conversación en la comunidad de anime.</p>
+                        <p>Cada serie popular viene con una descripción detallada, información sobre sus personajes principales, sinopsis de la trama y enlaces a todos los episodios disponibles. ¡No te quedes atrás y únete a la conversación!</p>
+                        <a href="https://www.crunchyroll.com/es/videos/popular?srsltid=AfmBOooKvJV8guY6aqfGsIuQoZLnnq5pwLYadxzPAsIcSfy02R7Eni5P" class="btn">Ver Más Populares</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="generos" class="section-padded">
+            <div class="container">
+                <h2>Explorar por Género</h2>
+                <div class="anime-card-grid">
+                    <div class="anime-card" style="border-top: 5px solid var(--primary-red);">
+                        <img src="IMAGENES/dragon ball.jpg" alt="Género Shonen">
+                        <div class="anime-card-content">
+                            <h4>shonen</h4>
+                            <p>Aventura, acción y crecimiento personal. ¡Ideal para los amantes de las batallas épicas!</p>
+                            <a href="https://www.crunchyroll.com/es-es/videos/shonen?srsltid=AfmBOoqTXZ4bHF1b9938fHNSjCOrymUJQspOl5i_vMoTqLjCNd7Hikx0" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 15px;">Ver Shonen</a>
+                        </div>
+                    </div>
+                    <div class="anime-card" style="border-top: 5px solid var(--secondary-blue);">
+                        <img src="IMAGENES/images.jpeg" alt="Género Shoujo">
+                        <div class="anime-card-content">
+                            <h4>Shojo</h4>
+                            <p>Historias de romance, drama y desarrollo de relaciones. Para los corazones sensibles.</p>
+                            <a href="https://www.crunchyroll.com/es-es/videos/shojo?srsltid=AfmBOoqZoYibjeplC9IURE3xFV1sCv1qMAoyd5e2VFUa8l6iAbeJ_krp" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 15px;">Ver Shoujo</a>
+                        </div>
+                    </div>
+                    <div class="anime-card" style="border-top: 5px solid #FFD700;"> <img src="IMAGENES/images (1).jpeg" alt="Género Isekai">
+                        <div class="anime-card-content">
+                            <h4>Isekai</h4>
+                            <p>Protagonistas transportados a mundos fantásticos. ¡Un escape a nuevas realidades!</p>
+                            <a href="https://www.crunchyroll.com/es/videos/adventure/isekai/popular?srsltid=AfmBOorQMxpgm0cpotQkvJ8TgUOk29THkWfbBykj513A4JWR-ckY-WL2" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 15px;">Ver Isekai</a>
+                        </div>
+                    </div>
+                    <div class="anime-card" style="border-top: 5px solid #9932CC;"> <img src="IMAGENES/images (2).jpeg" alt="Género Seinen">
+                        <div class="anime-card-content">
+                            <h4>Seinen</h4>
+                            <p>Temas maduros y tramas complejas, dirigidas a un público adulto. ¡Profundidad garantizada!</p>
+                            <a href="https://www.crunchyroll.com/es/videos/seinen?srsltid=AfmBOopb1blvCrJVf_28kOqp43Hqpe1nd8AmFmW90GWpyso2FTRs1aJ3" class="btn-secondary" style="width: 100%; text-align: center; margin-top: 15px;">Ver Seinen</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comunidad" class="cta-section">
+            <div class="container">
+                <h2>Únete a Nuestra Comunidad</h2>
+                <p>Conecta con otros fans, comparte tus opiniones, descubre recomendaciones y participa en debates sobre tus animes favoritos.</p>
+                <a href="https://www.mediavida.com/registro?return=%2Fforo%2Fanime-manga" class="btn">Regístrate Ahora</a>
+                <a href="https://www.mediavida.com/foro/anime-manga" class="btn btn-secondary" style="margin-left: 15px;">Visita Nuestro Foro</a>
+
+
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Isis Demarchi. Todos los Derechos Reservados.</p>
+            <div class="footer-links">
+                <ul>
+                    
+                    <li><a href="file:///C:/Users/EryzGMR/Documents/WEB%20PARA%20ANIME/WEB%20PARA%20ANIME/terminos%20de%20servicio.html">Términos de Servicio</a></li>
+                  
+                </ul>
+            </div>
+            <div class="social-media-icons">
+                <a href="https://www.youtube.com/redirect?event=channel_description&redir_token=QUFFLUhqbGFpd25KSHc3dS11VlM0YjRuMGlZWUlzNG81UXxBQ3Jtc0trMjFfS0dabmVWYkVyNTM5empJb3Fra3owLTItTjBZeEk2S0U0ektUc1EyQkNzRnliaHJQQzVlTWhvdGhRNy10MGJfeFp0QjRYVjZGM1Q4S0JLdzhHZVJWS21RckFjRUl1V3JQb0NkZlNBSmE0aWp4OA&q=https%3A%2F%2Fwww.tiktok.com%2F%40soygekkoh" target="_blank"><img src="IMAGENES/tiktok.jpeg" alt="Tiktok"></a>
+                <a href="https://www.youtube.com/redirect?event=channel_description&redir_token=QUFFLUhqbHJNUWx1XzlfTU9mZFJrYnhBVnBKNXZvVE1qQXxBQ3Jtc0tsTjFSUFdqQlpuN1R3TW1xX05pQWFVYmo3UGhVdjNRWE95MzZHTC11d3UzMklpWHZWcmdfTlpkMnVaR1M0YkhQN0VVWEZUem5udTRMdTN1SmNiVzEtWGNVZVFEOFRPdjI2Q3pfOVNKM3RiTThtZ2hVNA&q=https%3A%2F%2Fopen.spotify.com%2Fshow%2F7tGmy4wJPjFaLKgxhiG2gh%3Fsi%3Dafc8fef3ff394d5a" target="_blank"><img src="IMAGENES/spoty.jpeg" alt="Spotify"></a>
+                <a href="https://www.youtube.com/redirect?event=channel_description&redir_token=QUFFLUhqazE3ZjIzTnEzZ256YUtTQUllNmZTd2s0bHlJQXxBQ3Jtc0ttT2VsZWpLcUdXd0k2VWZLaTdBdUNSVllnSUNybTQ3UE5oajV1ZF9ZUlYyZHpBWmRYTDVZZXRQRnBGYU5CQ3FhV3dCZUgzYVJDcm1GVGpVZEpQb0dYd1FZNXBnMFoyV2c5NG52LVV4OFdzb0N2emVSSQ&q=https%3A%2F%2Fwww.instagram.com%2Fgekkitoh" target="_blank"><img src="IMAGENES/insta.jpeg" alt="Instagram"></a>
+                <a href="https://www.youtube.com/@GekkoH" target="_blank"><img src="IMAGENES/YouTube.jpeg" alt="YouTube"></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
